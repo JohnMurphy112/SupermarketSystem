@@ -1,0 +1,81 @@
+<object-stream>
+  <models.SuperMarketSystem>
+    <area>
+      <head>
+        <next>
+          <data class="models.FloorArea">
+            <title>confectionary</title>
+            <level>2</level>
+            <aisles>
+              <head>
+                <data class="models.Aisle">
+                  <name>bread</name>
+                  <dimensions>30.0</dimensions>
+                  <temperature>25</temperature>
+                  <shelf>
+                    <head>
+                      <data class="models.Shelf">
+                        <shelfNumber>2</shelfNumber>
+                        <items>
+                          <head>
+                            <data class="models.GoodItem">
+                              <description>banana bread</description>
+                              <weight>1.0</weight>
+                              <price>5.0</price>
+                              <quantity>20</quantity>
+                              <temperature>25</temperature>
+                              <photoUrl>bananabread.url</photoUrl>
+                            </data>
+                          </head>
+                          <size>1</size>
+                        </items>
+                      </data>
+                    </head>
+                    <size>1</size>
+                  </shelf>
+                </data>
+              </head>
+              <size>1</size>
+            </aisles>
+          </data>
+        </next>
+        <data class="models.FloorArea">
+          <title>dairy</title>
+          <level>1</level>
+          <aisles>
+            <head>
+              <data class="models.Aisle">
+                <name>liquid</name>
+                <dimensions>30.5</dimensions>
+                <temperature>3</temperature>
+                <shelf>
+                  <head>
+                    <data class="models.Shelf">
+                      <shelfNumber>3</shelfNumber>
+                      <items>
+                        <head>
+                          <data class="models.GoodItem">
+                            <description>milk</description>
+                            <weight>1.0</weight>
+                            <price>2.0</price>
+                            <quantity>30</quantity>
+                            <temperature>3</temperature>
+                            <photoUrl>milk.url</photoUrl>
+                          </data>
+                        </head>
+                        <size>1</size>
+                      </items>
+                    </data>
+                  </head>
+                  <size>1</size>
+                </shelf>
+              </data>
+            </head>
+            <size>1</size>
+          </aisles>
+        </data>
+      </head>
+      <size>2</size>
+    </area>
+  </models.SuperMarketSystem>
+</object-stream>

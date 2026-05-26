@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+    FXML layout for the SuperMarket application.  This view defines a
+    tab‑based interface that exposes the facilities required by the
+    SuperMarketController.  Each tab groups related controls together
+    (e.g. adding floors, aisles, shelves, items, viewing stock,
+    displaying a map, searching, removing items, and administrative
+    actions).  All fx:id attributes correspond directly to the fields
+    declared in the controller class so they can be injected
+    automatically at runtime.
+-->
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.assignment1_1.SuperMarketController">
+    <tabs>
+        <!-- Tab for creating a new floor area -->
+        <Tab text="Add Floor Area">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Label text="Title:" />
+                <TextField fx:id="txtFloorTitle" promptText="Floor title" />
+                <Label text="Level:" />
+                <TextField fx:id="txtFloorLevel" promptText="Floor level" />
+                <Button fx:id="btnAddFloor" text="Add Floor" onAction="#handleAddFloorArea" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for creating a new aisle -->
+        <Tab text="Add Aisle">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Label text="Floor:" />
+                <ComboBox fx:id="cmbFloorForAisle" />
+                <Label text="Aisle name:" />
+                <TextField fx:id="txtAisleName" promptText="Aisle name" />
+                <Label text="Dimensions:" />
+                <TextField fx:id="txtAisleDimensions" promptText="e.g. 10.0" />
+                <Label text="Temperature:" />
+                <TextField fx:id="txtAisleTemp" promptText="e.g. 5°C" />
+                <Button fx:id="btnAddAisle" text="Add Aisle" onAction="#handleAddAisle" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for adding a new shelf -->
+        <Tab text="Add Shelf">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Label text="Floor:" />
+                <ComboBox fx:id="cmbFloorForShelf" />
+                <Label text="Aisle:" />
+                <ComboBox fx:id="cmbAisleForShelf" />
+                <Label text="Shelf number:" />
+                <TextField fx:id="txtShelfNumber" promptText="Shelf number" />
+                <Button fx:id="btnAddShelf" text="Add Shelf" onAction="#handleAddShelf" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for adding good items -->
+        <Tab text="Add Good Item">
+            <ScrollPane fitToWidth="true" fitToHeight="true">
+                <content>
+                    <VBox spacing="8" style="-fx-padding: 12;">
+                        <Label text="Floor:" />
+                        <ComboBox fx:id="cmbFloorForItem" />
+                        <Label text="Aisle:" />
+                        <ComboBox fx:id="cmbAisleForItem" />
+                        <Label text="Shelf:" />
+                        <ComboBox fx:id="cmbShelfForItem" />
+                        <Label text="Description:" />
+                        <TextField fx:id="txtItemDesc" promptText="Item description" />
+                        <Label text="Weight:" />
+                        <TextField fx:id="txtItemWeight" promptText="Weight (kg)" />
+                        <Label text="Price:" />
+                        <TextField fx:id="txtItemPrice" promptText="Price (€)" />
+                        <Label text="Quantity:" />
+                        <TextField fx:id="txtItemQty" promptText="Quantity" />
+                        <Label text="Temperature:" />
+                        <TextField fx:id="txtItemTemp" promptText="e.g. 4°C" />
+                        <Label text="Photo URL:" />
+                        <TextField fx:id="txtItemPhoto" promptText="Photo URL" />
+                        <HBox spacing="10">
+                            <Button fx:id="btnAddItem" text="Add" onAction="#handleAddGoodItem" />
+                            <Button fx:id="btnSmartAddItem" text="Smart Add" onAction="#handleSmartAddItem" />
+                        </HBox>
+                    </VBox>
+                </content>
+            </ScrollPane>
+        </Tab>
+
+        <!-- Tab for viewing all stock -->
+        <Tab text="View Stock">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Button fx:id="btnViewStock" text="Generate Report" onAction="#handleViewStock" />
+                <TextArea fx:id="txtStockReport" prefRowCount="12" wrapText="true" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for displaying the interactive map -->
+        <Tab text="Map">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Button fx:id="btnShowMap" text="Show Map" onAction="#handleShowMap" />
+                <!-- The grid will be populated dynamically in the controller -->
+                <GridPane fx:id="mapGrid" hgap="4" vgap="4" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for searching good items -->
+        <Tab text="Search">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Label text="Search description:" />
+                <TextField fx:id="txtSearch" promptText="Enter item description" />
+                <Button fx:id="btnSearch" text="Search" onAction="#handleSearch" />
+                <TextArea fx:id="txtSearchResult" prefRowCount="10" wrapText="true" />
+            </VBox>
+        </Tab>
+
+        <!-- Tab for removing items -->
+        <Tab text="Remove Items">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Label text="Floor:" />
+                <ComboBox fx:id="cmbFloorForRemove" />
+                <Label text="Aisle:" />
+                <ComboBox fx:id="cmbAisleForRemove" />
+                <Label text="Shelf:" />
+                <ComboBox fx:id="cmbShelfForRemove" />
+                <Label text="Item description:" />
+                <TextField fx:id="txtItemDescRemove" promptText="Item description" />
+                <Label text="Quantity to remove (blank for all):" />
+                <TextField fx:id="txtRemoveQty" promptText="Quantity" />
+                <HBox spacing="10">
+                    <Button fx:id="btnRemoveSome" text="Remove Some" onAction="#handleRemoveSome" />
+                    <Button fx:id="btnRemoveAll" text="Remove All" onAction="#handleRemoveAll" />
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!-- Tab for reset and save/load operations -->
+        <Tab text="Admin">
+            <VBox spacing="8" style="-fx-padding: 12;">
+                <Button fx:id="btnReset" text="Reset" onAction="#handleReset" />
+                <HBox spacing="10">
+                    <Button fx:id="btnSave" text="Save" onAction="#handleSave" />
+                    <Button fx:id="btnLoad" text="Load" onAction="#handleLoad" />
+                </HBox>
+            </VBox>
+        </Tab>
+    </tabs>
+</TabPane>
